@@ -4,7 +4,7 @@
 
 [README](../README.md)로 돌아가기 (다국어 버전은 [언어 목록](../README.md#언어--languages) 참조).
 
-## 1. Protocol SDK — 6개 Trait
+## 1. Protocol SDK — 7개 Trait
 
 각 프로토콜은 다음 trait을 구현하여 커널에 연결됩니다:
 
@@ -103,13 +103,12 @@ let kernel = Kernel::builder()
     .with_protocol(Box::new(ModbusProtocol::tcp()))
     .build();
 
+let mut stream = AsyncEventStream::subscribe(&kernel, EventTopic::Connection);
+
 let ak = AsyncKernel::new(kernel);
 ak.boot().await?;
 
 // 비동기 이벤트 스트림
-let mut stream = AsyncEventStream::subscribe(
-    ak.kernel().blocking_lock(), EventTopic::Connection
-);
 while let Some(event) = stream.recv().await {
     println!("{:?}", event);
 }

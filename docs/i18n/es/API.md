@@ -4,7 +4,7 @@ Este documento contiene las API públicas principales del conjunto de protocolos
 
 Volver al [README](../README.md) (versiones en otros idiomas en el [índice de idiomas](../README.md#多语言--languages)).
 
-## 1. Protocol SDK — 6 Traits
+## 1. Protocol SDK — 7 Traits
 
 Cada protocolo se integra en el kernel implementando los siguientes traits:
 
@@ -103,13 +103,12 @@ let kernel = Kernel::builder()
     .with_protocol(Box::new(ModbusProtocol::tcp()))
     .build();
 
+let mut stream = AsyncEventStream::subscribe(&kernel, EventTopic::Connection);
+
 let ak = AsyncKernel::new(kernel);
 ak.boot().await?;
 
 // Flujo de eventos asíncronos
-let mut stream = AsyncEventStream::subscribe(
-    ak.kernel().blocking_lock(), EventTopic::Connection
-);
 while let Some(event) = stream.recv().await {
     println!("{:?}", event);
 }

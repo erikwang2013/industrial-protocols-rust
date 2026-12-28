@@ -213,6 +213,13 @@ impl ProtocolWrite for ModbusProtocol {
         if items.is_empty() {
             return Ok(());
         }
+        // FC 0x10 byte-count field is u8; Modbus limits a write to 123 registers.
+        if items.len() > 123 {
+            return Err(ProtocolError::Unsupported {
+                protocol: "modbus".into(),
+                operation: format!("write_batch with {} registers (max 123)", items.len()),
+            });
+        }
         let start = items[0].0;
         let values: Vec<u16> = items.iter().map(|(_, v)| *v).collect();
         let frame = match self.variant {

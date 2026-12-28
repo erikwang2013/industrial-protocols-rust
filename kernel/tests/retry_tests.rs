@@ -56,6 +56,22 @@ fn test_no_retry() {
 }
 
 #[test]
+fn test_none_strategy_never_retries_even_with_max_attempts() {
+    let config = RetryConfig {
+        max_attempts: 5,
+        strategy: RetryStrategy::None,
+    };
+    assert_eq!(config.start().count(), 0);
+    let mut calls = 0;
+    let result = config.run(|| {
+        calls += 1;
+        Err::<i32, &str>("fail")
+    });
+    assert!(result.is_err());
+    assert_eq!(calls, 1);
+}
+
+#[test]
 fn test_run_succeeds() {
     let config = RetryConfig {
         max_attempts: 3,

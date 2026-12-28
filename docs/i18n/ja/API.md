@@ -4,7 +4,7 @@
 
 [README](../README.md) に戻る（多言語版は[言語ディレクトリ](../README.md#多言語--languages)を参照）。
 
-## 1. Protocol SDK — 6 つの Trait
+## 1. Protocol SDK — 7 つの Trait
 
 各プロトコルは以下の trait を実装することでカーネルに組み込まれます：
 
@@ -103,13 +103,12 @@ let kernel = Kernel::builder()
     .with_protocol(Box::new(ModbusProtocol::tcp()))
     .build();
 
+let mut stream = AsyncEventStream::subscribe(&kernel, EventTopic::Connection);
+
 let ak = AsyncKernel::new(kernel);
 ak.boot().await?;
 
 // 非同期イベントストリーム
-let mut stream = AsyncEventStream::subscribe(
-    ak.kernel().blocking_lock(), EventTopic::Connection
-);
 while let Some(event) = stream.recv().await {
     println!("{:?}", event);
 }

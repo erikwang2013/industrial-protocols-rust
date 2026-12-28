@@ -3,7 +3,7 @@
 مجموعة بروتوكولات الاتصال الصناعية بلغة Rust — بنية نواة مصغّرة (Micro-Kernel) + SDK بروتوكولات، تغطي 38 بروتوكولًا صناعيًا.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## اللغات / Languages
 
@@ -45,7 +45,7 @@
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@
 └─────────────────────────────────────────────────┘
 ```
 
-**الفكرة الأساسية:** تعرّف النواة فقط «ما هو البروتوكول» (6 Traits)، ولا تتضمن أي تنفيذ محدد للبروتوكولات. تُحمَّل البروتوكولات كـ crates مستقلة حسب الحاجة، وتتصل بالنواة عبر تنفيذ Traits موحّدة من SDK.
+**الفكرة الأساسية:** تعرّف النواة فقط «ما هو البروتوكول» (7 Traits)، ولا تتضمن أي تنفيذ محدد للبروتوكولات. تُحمَّل البروتوكولات كـ crates مستقلة حسب الحاجة، وتتصل بالنواة عبر تنفيذ Traits موحّدة من SDK.
 
 ## البداية السريعة
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## المفاهيم الأساسية / مرجع API
 
-تُوثَّق بنية النواة وجميع واجهات API العامة (6 Traits في Protocol SDK، ومكونات Kernel، وتجريد النقل Bridge، وسلسلة الأخطاء Error، والطبقة غير المتزامنة Async) في [وثيقة مرجع API](API.md).
+تُوثَّق بنية النواة وجميع واجهات API العامة (7 Traits في Protocol SDK، ومكونات Kernel، وتجريد النقل Bridge، وسلسلة الأخطاء Error، والطبقة غير المتزامنة Async) في [وثيقة مرجع API](API.md).
 
 ## بنية المشروع
 
@@ -187,7 +187,7 @@ fn main() {
 industrial-protocols-rust/
 ├── Cargo.toml              # جذر workspace
 ├── kernel/                 # النواة المصغّرة (10 وحدات)
-│   ├── sdk/                # 6 traits أساسية + أنواع
+│   ├── sdk/                # 7 traits أساسية + أنواع
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | المؤشر | القيمة |
 |------|------|
 | إجمالي crates | 45 (kernel + 5 bridge + 38 protocols + async) |
-| مجموعة الاختبارات | 137 passing |
+| مجموعة الاختبارات | 932 passing |
 | وحدات النواة | 10 |
-| Traits في SDK | 6 |
+| Traits في SDK | 7 |
 | استراتيجيات الاتصال | 3 (Simple/Persistent/Pooled) |
 | استراتيجيات إعادة المحاولة | 4 (Fixed/Exponential/Linear/None) |
 | أنواع الأخطاء | 10 متغيرات + سلسلة سياق |
-| أقل إصدار Rust | 1.75+ (2024 edition) |
+| أقل إصدار Rust | 1.85+ (2024 edition) |
 
 ## القرارات التقنية
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## مبادئ التصميم
 
 1. **YAGNI** — توفر النواة فقط البنية الأساسية المشتركة التي تحتاجها البروتوكولات
-2. **عزل الواجهات** — 6 traits مستقلة، تُنفَّذ حسب الحاجة
+2. **عزل الواجهات** — 7 traits مستقلة، تُنفَّذ حسب الحاجة
 3. **أمان الأنواع** — أنواع مرتبطة تميّز عناوين وقيم البروتوكولات المختلفة في زمن الترجمة
 4. **اختياري بدون تكلفة** — الطبقة غير المتزامنة مستقلة، ولا تفرض وقت تشغيل إلزاميًا
 5. **شفافية الأخطاء** — سلسلة السياق تحافظ على مسار الفشل الكامل

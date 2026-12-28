@@ -33,6 +33,12 @@ impl TcpTransport {
 
 impl Transport for TcpTransport {
     fn send(&mut self, data: &[u8]) -> io::Result<Vec<u8>> {
+        if self.closed {
+            return Err(io::Error::new(
+                io::ErrorKind::NotConnected,
+                "transport closed",
+            ));
+        }
         self.stream.write_all(data)?;
         let mut buf = vec![0u8; 4096];
         let n = self.stream.read(&mut buf)?;
@@ -51,6 +57,7 @@ impl Transport for TcpTransport {
 pub struct UdpTransport {
     socket: UdpSocket,
     peer: std::net::SocketAddr,
+    closed: bool,
 }
 
 impl UdpTransport {
@@ -62,12 +69,22 @@ impl UdpTransport {
             .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "no address resolved"))?;
         socket.set_read_timeout(Some(Duration::from_millis(timeout_ms)))?;
         socket.set_write_timeout(Some(Duration::from_millis(timeout_ms)))?;
-        Ok(UdpTransport { socket, peer })
+        Ok(UdpTransport {
+            socket,
+            peer,
+            closed: false,
+        })
     }
 }
 
 impl Transport for UdpTransport {
     fn send(&mut self, data: &[u8]) -> io::Result<Vec<u8>> {
+        if self.closed {
+            return Err(io::Error::new(
+                io::ErrorKind::NotConnected,
+                "transport closed",
+            ));
+        }
         self.socket.send_to(data, self.peer)?;
         let mut buf = vec![0u8; 4096];
         let (n, _) = self.socket.recv_from(&mut buf)?;
@@ -75,9 +92,10 @@ impl Transport for UdpTransport {
         Ok(buf)
     }
     fn is_open(&self) -> bool {
-        true
+        !self.closed
     }
     fn close(&mut self) -> io::Result<()> {
+        self.closed = true;
         Ok(())
     }
 }
@@ -193,5 +211,17 @@ mod tests {
         let mut t = UdpTransport::bind_and_connect("127.0.0.1:0", "127.0.0.1:9", 100).unwrap();
         assert!(t.close().is_ok());
         assert!(t.close().is_ok());
+    }
+
+    #[test]
+    fn test_udp_close_marks_closed_and_rejects_send() {
+        let mut t = UdpTransport::bind_and_connect("127.0.0.1:0", "127.0.0.1:9", 100).unwrap();
+        assert!(t.is_open());
+        assert!(t.close().is_ok());
+        assert!(!t.is_open());
+        assert_eq!(
+            t.send(b"x").unwrap_err().kind(),
+            io::ErrorKind::NotConnected
+        );
     }
 }

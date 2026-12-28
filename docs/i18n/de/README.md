@@ -3,7 +3,7 @@
 Rust-Protokollsatz für industrielle Kommunikation — Mikrokernel + Protokoll-SDK-Architektur, abdeckend 38 industrielle Protokolle.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## Sprachen / Languages
 
@@ -45,7 +45,7 @@ Angelehnt an den Funktionsumfang der PHP-Version [industrial-protocols](https://
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@ Angelehnt an den Funktionsumfang der PHP-Version [industrial-protocols](https://
 └─────────────────────────────────────────────────┘
 ```
 
-**Kernidee:** Der Kernel definiert nur, „was ein Protokoll ist" (6 Traits), und enthält keine konkrete Protokollimplementierung. Protokolle werden als eigenständige Crates nach Bedarf eingebunden und über die einheitlichen SDK-Traits an den Kernel angebunden.
+**Kernidee:** Der Kernel definiert nur, „was ein Protokoll ist" (7 Traits), und enthält keine konkrete Protokollimplementierung. Protokolle werden als eigenständige Crates nach Bedarf eingebunden und über die einheitlichen SDK-Traits an den Kernel angebunden.
 
 ## Schnellstart
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## Kernkonzepte / API-Referenz
 
-Kernarchitektur und alle öffentlichen APIs (die 6 Traits des Protocol SDK, Kernel-Komponenten, Bridge-Transportabstraktion, Error-Fehlerkette, Async-Schicht) siehe [API-Referenzdokument](API.md).
+Kernarchitektur und alle öffentlichen APIs (die 7 Traits des Protocol SDK, Kernel-Komponenten, Bridge-Transportabstraktion, Error-Fehlerkette, Async-Schicht) siehe [API-Referenzdokument](API.md).
 
 ## Projektstruktur
 
@@ -187,7 +187,7 @@ Kernarchitektur und alle öffentlichen APIs (die 6 Traits des Protocol SDK, Kern
 industrial-protocols-rust/
 ├── Cargo.toml              # workspace root
 ├── kernel/                 # Mikrokernel (10 Module)
-│   ├── sdk/                # 6 Core-Traits + Typen
+│   ├── sdk/                # 7 Core-Traits + Typen
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | Kennzahl | Wert |
 |------|------|
 | Crates gesamt | 45 (kernel + 5 bridge + 38 protocols + async) |
-| Testsuite | 137 bestanden |
+| Testsuite | 932 bestanden |
 | Kernel-Module | 10 |
-| SDK-Traits | 6 |
+| SDK-Traits | 7 |
 | Verbindungsstrategien | 3 (Simple/Persistent/Pooled) |
 | Retry-Strategien | 4 (Fixed/Exponential/Linear/None) |
 | Fehlertypen | 10 Varianten + Kontextkette |
-| Mindest-Rust | 1.75+ (2024 edition) |
+| Mindest-Rust | 1.85+ (2024 edition) |
 
 ## Technische Entscheidungen
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## Designprinzipien
 
 1. **YAGNI** — Der Kernel bietet nur die von allen Protokollen benötigte Infrastruktur
-2. **Schnittstellenisolation** — 6 unabhängige Traits, nach Bedarf implementierbar
+2. **Schnittstellenisolation** — 7 unabhängige Traits, nach Bedarf implementierbar
 3. **Typsicherheit** — Assoziierte Typen unterscheiden Adressen/Werte verschiedener Protokolle zur Kompilierzeit
 4. **Null-Kosten-Optionalität** — Die Async-Schicht ist unabhängig, kein erzwungenes Laufzeitsystem
 5. **Fehlertransparenz** — Die Kontextkette bewahrt den vollständigen Fehlerpfad

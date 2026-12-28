@@ -427,6 +427,16 @@ fn write_batch_multiple_registers() {
     assert!(conn3.sent.is_empty());
 }
 
+#[test]
+fn write_batch_rejects_more_than_123_registers() {
+    let p = ModbusProtocol::tcp();
+    let mut conn = MockConnection::new(vec![]);
+    let items: Vec<(u16, u16)> = (0..124).map(|i| (i, i)).collect();
+    let err = ProtocolWrite::write_batch(&p, &mut conn, &items).unwrap_err();
+    assert!(matches!(err, ProtocolError::Unsupported { .. }));
+    assert!(conn.sent.is_empty());
+}
+
 // ── ProtocolHealth / ProtocolDiagnostics ──
 
 #[test]

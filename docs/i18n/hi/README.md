@@ -3,7 +3,7 @@
 Rust औद्योगिक संचार प्रोटोकॉल संग्रह — माइक्रो-कर्नेल + प्रोटोकॉल SDK आर्किटेक्चर, 38 औद्योगिक प्रोटोकॉल को कवर करता है।
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## बहुभाषा / Languages
 
@@ -45,7 +45,7 @@ PHP संस्करण [industrial-protocols](https://github.com/erikwang2013
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@ PHP संस्करण [industrial-protocols](https://github.com/erikwang2013
 └─────────────────────────────────────────────────┘
 ```
 
-**मूल अवधारणा:** कर्नेल केवल यह परिभाषित करता है कि «प्रोटोकॉल क्या है» (6 traits), इसमें कोई विशिष्ट प्रोटोकॉल कार्यान्वयन शामिल नहीं है। प्रोटोकॉल स्वतंत्र crates के रूप में आवश्यकता अनुसार शामिल किए जाते हैं, और एक समान SDK trait को लागू करके कर्नेल से जुड़ते हैं।
+**मूल अवधारणा:** कर्नेल केवल यह परिभाषित करता है कि «प्रोटोकॉल क्या है» (7 traits), इसमें कोई विशिष्ट प्रोटोकॉल कार्यान्वयन शामिल नहीं है। प्रोटोकॉल स्वतंत्र crates के रूप में आवश्यकता अनुसार शामिल किए जाते हैं, और एक समान SDK trait को लागू करके कर्नेल से जुड़ते हैं।
 
 ## त्वरित आरंभ
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## मुख्य अवधारणाएँ / API संदर्भ
 
-कर्नेल आर्किटेक्चर और सभी सार्वजनिक APIs (Protocol SDK के 6 Traits, Kernel घटक, Bridge परिवहन अमूर्तता, Error श्रृंखला, Async परत) के लिए [API संदर्भ दस्तावेज़](docs/i18n/hi/API.md) देखें।
+कर्नेल आर्किटेक्चर और सभी सार्वजनिक APIs (Protocol SDK के 7 Traits, Kernel घटक, Bridge परिवहन अमूर्तता, Error श्रृंखला, Async परत) के लिए [API संदर्भ दस्तावेज़](docs/i18n/hi/API.md) देखें।
 
 ## प्रोजेक्ट संरचना
 
@@ -187,7 +187,7 @@ fn main() {
 industrial-protocols-rust/
 ├── Cargo.toml              # workspace root
 ├── kernel/                 # माइक्रो-कर्नेल (10 modules)
-│   ├── sdk/                # 6 core traits + types
+│   ├── sdk/                # 7 core traits + types
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | मीट्रिक | मान |
 |------|------|
 | कुल crates | 45 (kernel + 5 bridge + 38 protocols + async) |
-| टेस्ट सूट | 137 passing |
+| टेस्ट सूट | 932 passing |
 | कर्नेल मॉड्यूल | 10 |
-| SDK traits | 6 |
+| SDK traits | 7 |
 | कनेक्शन रणनीतियाँ | 3 (Simple/Persistent/Pooled) |
 | रीट्राई रणनीतियाँ | 4 (Fixed/Exponential/Linear/None) |
 | त्रुटि प्रकार | 10 वेरिएंट + संदर्भ श्रृंखला |
-| न्यूनतम Rust | 1.75+ (2024 edition) |
+| न्यूनतम Rust | 1.85+ (2024 edition) |
 
 ## तकनीकी निर्णय
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## डिज़ाइन सिद्धांत
 
 1. **YAGNI** — कर्नेल केवल वह बुनियादी ढांचा प्रदान करता है जिसकी सभी प्रोटोकॉल को आवश्यकता होती है
-2. **इंटरफ़ेस अलगाव** — 6 स्वतंत्र traits, आवश्यकता अनुसार लागू करें
+2. **इंटरफ़ेस अलगाव** — 7 स्वतंत्र traits, आवश्यकता अनुसार लागू करें
 3. **टाइप सुरक्षा** — संबद्ध प्रकार संकलन-समय पर विभिन्न प्रोटोकॉल के पते/मान अलग करते हैं
 4. **शून्य-लागत वैकल्पिक** — async परत स्वतंत्र है, कोई अनिवार्य रनटाइम नहीं
 5. **त्रुटि पारदर्शिता** — संदर्भ श्रृंखला पूर्ण विफलता पथ को संरक्षित करती है

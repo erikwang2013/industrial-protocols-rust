@@ -82,7 +82,9 @@ pub struct RetryState {
 
 impl RetryState {
     pub fn next_delay(&mut self) -> Option<Duration> {
-        if self.attempt >= self.config.max_attempts.saturating_sub(1) {
+        if matches!(self.config.strategy, RetryStrategy::None)
+            || self.attempt >= self.config.max_attempts.saturating_sub(1)
+        {
             return None;
         }
         let delay = self.current_delay;

@@ -3,7 +3,7 @@
 Conjunto de protocolos de comunicación industrial en Rust — arquitectura de microkernel + SDK de protocolos, que cubre 38 protocolos industriales.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## Multilingüe / Languages
 
@@ -45,7 +45,7 @@ Referencia al conjunto de funciones de la versión PHP [industrial-protocols](ht
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@ Referencia al conjunto de funciones de la versión PHP [industrial-protocols](ht
 └─────────────────────────────────────────────────┘
 ```
 
-**Idea central:** el kernel solo define «qué es un protocolo» (6 traits), sin incluir implementaciones concretas de protocolos. Los protocolos son crates independientes que se incluyen según la necesidad y se conectan al kernel implementando los traits unificados del SDK.
+**Idea central:** el kernel solo define «qué es un protocolo» (7 traits), sin incluir implementaciones concretas de protocolos. Los protocolos son crates independientes que se incluyen según la necesidad y se conectan al kernel implementando los traits unificados del SDK.
 
 ## Inicio rápido
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## Conceptos básicos / Referencia de API
 
-La arquitectura del kernel y todas las API públicas (6 traits del Protocol SDK, componentes del Kernel, abstracción de transporte Bridge, cadena de errores Error, capa asíncrona Async) se describen en el [documento de referencia de API](API.md).
+La arquitectura del kernel y todas las API públicas (7 traits del Protocol SDK, componentes del Kernel, abstracción de transporte Bridge, cadena de errores Error, capa asíncrona Async) se describen en el [documento de referencia de API](API.md).
 
 ## Estructura del proyecto
 
@@ -187,7 +187,7 @@ La arquitectura del kernel y todas las API públicas (6 traits del Protocol SDK,
 industrial-protocols-rust/
 ├── Cargo.toml              # raíz del workspace
 ├── kernel/                 # microkernel (10 módulos)
-│   ├── sdk/                # 6 core traits + types
+│   ├── sdk/                # 7 core traits + types
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | Métrica | Valor |
 |------|------|
 | Crates totales | 45 (kernel + 5 bridge + 38 protocols + async) |
-| Suite de pruebas | 137 passing |
+| Suite de pruebas | 932 passing |
 | Módulos del kernel | 10 |
-| SDK traits | 6 |
+| SDK traits | 7 |
 | Estrategias de conexión | 3 (Simple/Persistent/Pooled) |
 | Estrategias de reintento | 4 (Fixed/Exponential/Linear/None) |
 | Tipos de error | 10 variantes + cadena de contexto |
-| Rust mínimo | 1.75+ (edición 2024) |
+| Rust mínimo | 1.85+ (edición 2024) |
 
 ## Decisiones técnicas
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## Principios de diseño
 
 1. **YAGNI** — el kernel solo proporciona la infraestructura común que necesitan los protocolos
-2. **Segregación de interfaces** — 6 traits independientes, implementación según necesidad
+2. **Segregación de interfaces** — 7 traits independientes, implementación según necesidad
 3. **Seguridad de tipos** — los tipos asociados distinguen en tiempo de compilación las direcciones/valores de distintos protocolos
 4. **Opcional sin coste** — la capa async es independiente, no impone un runtime
 5. **Errores transparentes** — la cadena de contexto conserva la ruta completa de fallo

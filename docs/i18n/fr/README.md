@@ -3,7 +3,7 @@
 Suite de protocoles de communication industrielle en Rust — architecture micro-noyau + SDK de protocoles, couvrant 38 protocoles industriels.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## Multilingue / Languages
 
@@ -45,7 +45,7 @@ Inspirée de la version PHP [industrial-protocols](https://github.com/erikwang20
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@ Inspirée de la version PHP [industrial-protocols](https://github.com/erikwang20
 └─────────────────────────────────────────────────┘
 ```
 
-**Principe fondamental :** le noyau définit uniquement « ce qu'est un protocole » (6 traits), sans implémenter de protocole concret. Les protocoles sont des crates indépendantes, ajoutées comme dépendances selon les besoins, et s'intègrent au noyau en implémentant les traits unifiés du SDK.
+**Principe fondamental :** le noyau définit uniquement « ce qu'est un protocole » (7 traits), sans implémenter de protocole concret. Les protocoles sont des crates indépendantes, ajoutées comme dépendances selon les besoins, et s'intègrent au noyau en implémentant les traits unifiés du SDK.
 
 ## Démarrage rapide
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## Concepts clés / Référence API
 
-L'architecture du noyau et toutes les API publiques (les 6 traits du SDK Protocol, les composants du Kernel, l'abstraction de transport Bridge, la chaîne d'erreurs Error, la couche asynchrone Async) sont décrites dans la [documentation de référence API](API.md).
+L'architecture du noyau et toutes les API publiques (les 7 traits du SDK Protocol, les composants du Kernel, l'abstraction de transport Bridge, la chaîne d'erreurs Error, la couche asynchrone Async) sont décrites dans la [documentation de référence API](API.md).
 
 ## Structure du projet
 
@@ -187,7 +187,7 @@ L'architecture du noyau et toutes les API publiques (les 6 traits du SDK Protoco
 industrial-protocols-rust/
 ├── Cargo.toml              # racine du workspace
 ├── kernel/                 # micro-noyau (10 modules)
-│   ├── sdk/                # 6 traits de base + types
+│   ├── sdk/                # 7 traits de base + types
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | Indicateur | Valeur |
 |------|------|
 | Total de crates | 45 (kernel + 5 bridge + 38 protocoles + async) |
-| Suite de tests | 137 passing |
+| Suite de tests | 932 passing |
 | Modules du noyau | 10 |
-| Traits SDK | 6 |
+| Traits SDK | 7 |
 | Stratégies de connexion | 3 (Simple/Persistent/Pooled) |
 | Stratégies de nouvelle tentative | 4 (Fixed/Exponential/Linear/None) |
 | Types d'erreur | 10 variantes + chaîne de contexte |
-| Rust minimum | 1.75+ (édition 2024) |
+| Rust minimum | 1.85+ (édition 2024) |
 
 ## Décisions techniques
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## Principes de conception
 
 1. **YAGNI** — le noyau fournit uniquement l'infrastructure commune à tous les protocoles
-2. **Ségrégation des interfaces** — 6 traits indépendants, implémentés selon les besoins
+2. **Ségrégation des interfaces** — 7 traits indépendants, implémentés selon les besoins
 3. **Sûreté de type** — les types associés distinguent à la compilation les adresses/valeurs propres à chaque protocole
 4. **Optionnel à coût zéro** — la couche async est indépendante, sans runtime imposé
 5. **Erreurs transparentes** — la chaîne de contexte préserve le chemin de défaillance complet

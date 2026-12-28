@@ -4,7 +4,7 @@
 
 العودة إلى [README](../README.md) (الإصدارات متعددة اللغات في [دليل اللغات](../README.md#多语言--languages)).
 
-## 1. Protocol SDK — 6 Traits
+## 1. Protocol SDK — 7 Traits
 
 يُدمج كل بروتوكول في النواة عبر تنفيذ traits التالية:
 
@@ -103,13 +103,12 @@ let kernel = Kernel::builder()
     .with_protocol(Box::new(ModbusProtocol::tcp()))
     .build();
 
+let mut stream = AsyncEventStream::subscribe(&kernel, EventTopic::Connection);
+
 let ak = AsyncKernel::new(kernel);
 ak.boot().await?;
 
 // دفق الأحداث غير المتزامن
-let mut stream = AsyncEventStream::subscribe(
-    ak.kernel().blocking_lock(), EventTopic::Connection
-);
 while let Some(event) = stream.recv().await {
     println!("{:?}", event);
 }

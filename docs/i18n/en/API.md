@@ -4,7 +4,7 @@ This document covers the core public API of the industrial protocol suite: Proto
 
 Back to [README](../README.md) (multi-language versions in [Languages](../README.md#多语言--languages)).
 
-## 1. Protocol SDK — 6 Traits
+## 1. Protocol SDK — 7 Traits
 
 Each protocol plugs into the kernel by implementing the following traits:
 
@@ -103,13 +103,12 @@ let kernel = Kernel::builder()
     .with_protocol(Box::new(ModbusProtocol::tcp()))
     .build();
 
+let mut stream = AsyncEventStream::subscribe(&kernel, EventTopic::Connection);
+
 let ak = AsyncKernel::new(kernel);
 ak.boot().await?;
 
 // Async event stream
-let mut stream = AsyncEventStream::subscribe(
-    ak.kernel().blocking_lock(), EventTopic::Connection
-);
 while let Some(event) = stream.recv().await {
     println!("{:?}", event);
 }

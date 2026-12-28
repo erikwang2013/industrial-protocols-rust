@@ -4,7 +4,7 @@ Dokumen ini berisi API publik inti kumpulan protokol industri: Trait Protocol SD
 
 Kembali ke [README](../README.md) (versi bahasa lain lihat [direktori bahasa](../README.md#多语言--languages)).
 
-## 1. Protocol SDK — 6 Trait
+## 1. Protocol SDK — 7 Trait
 
 Setiap protokol terhubung ke kernel dengan mengimplementasikan trait berikut:
 
@@ -103,13 +103,12 @@ let kernel = Kernel::builder()
     .with_protocol(Box::new(ModbusProtocol::tcp()))
     .build();
 
+let mut stream = AsyncEventStream::subscribe(&kernel, EventTopic::Connection);
+
 let ak = AsyncKernel::new(kernel);
 ak.boot().await?;
 
 // Aliran event async
-let mut stream = AsyncEventStream::subscribe(
-    ak.kernel().blocking_lock(), EventTopic::Connection
-);
 while let Some(event) = stream.recv().await {
     println!("{:?}", event);
 }

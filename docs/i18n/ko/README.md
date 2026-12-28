@@ -3,7 +3,7 @@
 Rust 산업용 통신 프로토콜 모음 — 마이크로커널 + 프로토콜 SDK 아키텍처, 38가지 산업용 프로토콜 지원.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## 언어 / Languages
 
@@ -45,7 +45,7 @@ PHP 버전 [industrial-protocols](https://github.com/erikwang2013/industrial-pro
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@ PHP 버전 [industrial-protocols](https://github.com/erikwang2013/industrial-pro
 └─────────────────────────────────────────────────┘
 ```
 
-**핵심 개념:** 커널은 "프로토콜이 무엇인지"(6개 trait)만 정의하며, 구체적인 프로토콜 구현은 포함하지 않습니다. 프로토콜은 독립적인 crate로 필요에 따라 의존하며, 통일된 SDK trait을 구현하여 커널에 연결됩니다.
+**핵심 개념:** 커널은 "프로토콜이 무엇인지"(7개 trait)만 정의하며, 구체적인 프로토콜 구현은 포함하지 않습니다. 프로토콜은 독립적인 crate로 필요에 따라 의존하며, 통일된 SDK trait을 구현하여 커널에 연결됩니다.
 
 ## 빠른 시작
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## 핵심 개념 / API 참조
 
-커널 아키텍처와 모든 공개 API(Protocol SDK 6개 Trait, Kernel 컴포넌트, Bridge 전송 추상화, Error 오류 체인, Async 비동기 레이어)는 [API 참조 문서](API.md)를 참조하세요.
+커널 아키텍처와 모든 공개 API(Protocol SDK 7개 Trait, Kernel 컴포넌트, Bridge 전송 추상화, Error 오류 체인, Async 비동기 레이어)는 [API 참조 문서](API.md)를 참조하세요.
 
 ## 프로젝트 구조
 
@@ -187,7 +187,7 @@ fn main() {
 industrial-protocols-rust/
 ├── Cargo.toml              # workspace root
 ├── kernel/                 # 마이크로커널 (10 modules)
-│   ├── sdk/                # 6 core traits + types
+│   ├── sdk/                # 7 core traits + types
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | 지표 | 값 |
 |------|------|
 | 총 crates | 45 (kernel + 5 bridge + 38 protocols + async) |
-| 테스트 스위트 | 137 passing |
+| 테스트 스위트 | 932 passing |
 | 커널 모듈 | 10 |
-| SDK traits | 6 |
+| SDK traits | 7 |
 | 연결 전략 | 3 (Simple/Persistent/Pooled) |
 | 재시도 전략 | 4 (Fixed/Exponential/Linear/None) |
 | 오류 유형 | 10 variants + 컨텍스트 체인 |
-| 최소 Rust | 1.75+ (2024 edition) |
+| 최소 Rust | 1.85+ (2024 edition) |
 
 ## 기술 결정 사항
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## 설계 원칙
 
 1. **YAGNI** — 커널은 프로토콜이 공통으로 필요로 하는 인프라만 제공
-2. **인터페이스 분리** — 6개의 독립 trait, 필요에 따라 구현
+2. **인터페이스 분리** — 7개의 독립 trait, 필요에 따라 구현
 3. **타입 안전성** — 연관 타입으로 프로토콜별 주소/값을 컴파일 타임에 구분
 4. **제로 비용 선택** — async 레이어는 독립적이며 강제 런타임을 도입하지 않음
 5. **오류 투명성** — 컨텍스트 체인이 전체 장애 경로를 보존

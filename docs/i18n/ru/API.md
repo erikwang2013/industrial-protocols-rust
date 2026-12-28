@@ -4,7 +4,7 @@
 
 Вернуться к [README](../../README.md) (многоязычные версии — в разделе [«Многоязычность»](../../README.md#多语言--languages)).
 
-## 1. Protocol SDK — 6 Trait-ов
+## 1. Protocol SDK — 7 Trait-ов
 
 Каждый протокол подключается к ядру через реализацию следующих trait-ов:
 
@@ -103,13 +103,12 @@ let kernel = Kernel::builder()
     .with_protocol(Box::new(ModbusProtocol::tcp()))
     .build();
 
+let mut stream = AsyncEventStream::subscribe(&kernel, EventTopic::Connection);
+
 let ak = AsyncKernel::new(kernel);
 ak.boot().await?;
 
 // асинхронный поток событий
-let mut stream = AsyncEventStream::subscribe(
-    ak.kernel().blocking_lock(), EventTopic::Connection
-);
 while let Some(event) = stream.recv().await {
     println!("{:?}", event);
 }

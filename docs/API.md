@@ -4,7 +4,7 @@
 
 返回 [README](../README.md)（多语言版本见 [语言目录](../README.md#多语言--languages)）。
 
-## 1. Protocol SDK — 6 个 Trait
+## 1. Protocol SDK — 7 个 Trait
 
 每个协议通过实现以下 trait 接入内核：
 
@@ -103,13 +103,12 @@ let kernel = Kernel::builder()
     .with_protocol(Box::new(ModbusProtocol::tcp()))
     .build();
 
+let mut stream = AsyncEventStream::subscribe(&kernel, EventTopic::Connection);
+
 let ak = AsyncKernel::new(kernel);
 ak.boot().await?;
 
 // 异步事件流
-let mut stream = AsyncEventStream::subscribe(
-    ak.kernel().blocking_lock(), EventTopic::Connection
-);
 while let Some(event) = stream.recv().await {
     println!("{:?}", event);
 }

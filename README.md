@@ -3,7 +3,7 @@
 Rust 工业通信协议集 —— 微内核 + 协议 SDK 架构，覆盖 38 种工业协议。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## 多语言 / Languages
 
@@ -45,7 +45,7 @@ Rust 工业通信协议集 —— 微内核 + 协议 SDK 架构，覆盖 38 种�
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@ Rust 工业通信协议集 —— 微内核 + 协议 SDK 架构，覆盖 38 种�
 └─────────────────────────────────────────────────┘
 ```
 
-**核心理念：** 内核只定义「协议是什么」（6 个 trait），不包含具体协议实现。协议作为独立 crate 按需依赖，通过实现统一 SDK trait 接入内核。
+**核心理念：** 内核只定义「协议是什么」（7 个 trait），不包含具体协议实现。协议作为独立 crate 按需依赖，通过实现统一 SDK trait 接入内核。
 
 ## 快速开始
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## 核心概念 / API 参考
 
-内核架构与全部公开 API（Protocol SDK 6 个 Trait、Kernel 组件、Bridge 传输抽象、Error 错误链、Async 异步层）见 [API 参考文档](docs/API.md)。
+内核架构与全部公开 API（Protocol SDK 7 个 Trait、Kernel 组件、Bridge 传输抽象、Error 错误链、Async 异步层）见 [API 参考文档](docs/API.md)。
 
 ## 项目结构
 
@@ -187,7 +187,7 @@ fn main() {
 industrial-protocols-rust/
 ├── Cargo.toml              # workspace root
 ├── kernel/                 # 微内核 (10 modules)
-│   ├── sdk/                # 6 core traits + types
+│   ├── sdk/                # 7 core traits + types
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | 指标 | 数值 |
 |------|------|
 | 总 crates | 45 (kernel + 5 bridge + 38 protocols + async) |
-| 测试套件 | 137 passing |
+| 测试套件 | 932 passing |
 | 内核模块 | 10 |
-| SDK traits | 6 |
+| SDK traits | 7 |
 | 连接策略 | 3 (Simple/Persistent/Pooled) |
 | 重试策略 | 4 (Fixed/Exponential/Linear/None) |
 | 错误类型 | 10 变体 + 上下文链 |
-| 最低 Rust | 1.75+ (2024 edition) |
+| 最低 Rust | 1.85+ (2024 edition) |
 
 ## 技术决策
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## 设计原则
 
 1. **YAGNI** — 内核只提供协议共需的基础设施
-2. **接口隔离** — 6 个独立 trait，按需实现
+2. **接口隔离** — 7 个独立 trait，按需实现
 3. **类型安全** — 关联类型编译期区分不同协议的地址/值
 4. **零成本可选** — async 层独立，不引入强制运行时
 5. **错误透明** — 上下文链保留完整故障路径

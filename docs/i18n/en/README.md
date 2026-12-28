@@ -3,7 +3,7 @@
 Industrial communication protocol suite for Rust — micro-kernel + protocol SDK architecture, covering 38 industrial protocols.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## Languages / 多语言
 
@@ -45,7 +45,7 @@ Port of the PHP [industrial-protocols](https://github.com/erikwang2013/industria
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@ Port of the PHP [industrial-protocols](https://github.com/erikwang2013/industria
 └─────────────────────────────────────────────────┘
 ```
 
-**Core idea:** The kernel defines "what a protocol is" (6 traits) without containing any protocol implementations. Protocol crates are independently versioned and pulled in on demand. Each crate implements the unified SDK traits to plug into the kernel.
+**Core idea:** The kernel defines "what a protocol is" (7 traits) without containing any protocol implementations. Protocol crates are independently versioned and pulled in on demand. Each crate implements the unified SDK traits to plug into the kernel.
 
 ## Quick Start
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## Core Concepts / API Reference
 
-Kernel architecture and the full public API (Protocol SDK 6 traits, Kernel components, Bridge transport abstraction, Error chains, Async layer) are documented in the [API Reference](docs/i18n/en/API.md).
+Kernel architecture and the full public API (Protocol SDK 7 traits, Kernel components, Bridge transport abstraction, Error chains, Async layer) are documented in the [API Reference](docs/i18n/en/API.md).
 
 ## Project Structure
 
@@ -187,7 +187,7 @@ Kernel architecture and the full public API (Protocol SDK 6 traits, Kernel compo
 industrial-protocols-rust/
 ├── Cargo.toml              # workspace root
 ├── kernel/                 # micro-kernel (10 modules)
-│   ├── sdk/                # 6 core traits + types
+│   ├── sdk/                # 7 core traits + types
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | Metric | Value |
 |--------|-------|
 | Total crates | 45 (kernel + 5 bridge + 38 protocols + async) |
-| Test suites | 137 passing |
+| Test suites | 932 passing |
 | Kernel modules | 10 |
-| SDK traits | 6 |
+| SDK traits | 7 |
 | Connection strategies | 3 (Simple/Persistent/Pooled) |
 | Retry strategies | 4 (Fixed/Exponential/Linear/None) |
 | Error variants | 10 + context chain |
-| MSRV | 1.75+ (2024 edition) |
+| MSRV | 1.85+ (2024 edition) |
 
 ## Design Decisions
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## Design Principles
 
 1. **YAGNI** — Kernel provides only what all protocols share
-2. **Interface Segregation** — 6 independent traits, opt-in per protocol
+2. **Interface Segregation** — 7 independent traits, opt-in per protocol
 3. **Type Safety** — Associated types prevent address/value confusion at compile time
 4. **Zero-Cost Optional** — Async layer is independent, no forced runtime
 5. **Error Transparency** — Context chains preserve full failure paths

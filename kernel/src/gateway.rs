@@ -60,7 +60,7 @@ pub struct GatewayRule {
 pub struct GatewayEngine {
     rules: Vec<GatewayRule>,
     interval_ms: u64,
-    adapters: Vec<Box<dyn GatewayAdapter>>,
+    adapters: Vec<Arc<dyn GatewayAdapter>>,
     running: Arc<AtomicBool>,
     handle: Mutex<Option<JoinHandle<()>>>,
     error_count: Arc<Mutex<u64>>,
@@ -83,7 +83,7 @@ impl GatewayEngine {
     }
 
     pub fn add_adapter(&mut self, adapter: Box<dyn GatewayAdapter>) {
-        self.adapters.push(adapter);
+        self.adapters.push(Arc::from(adapter));
     }
 
     pub fn rule_count(&self) -> usize {
@@ -107,10 +107,7 @@ impl GatewayEngine {
         let running = self.running.clone();
         let error_count = self.error_count.clone();
         let rules: Vec<_> = self.rules.clone();
-        let adapters: Vec<Arc<dyn GatewayAdapter>> = std::mem::take(&mut self.adapters)
-            .into_iter()
-            .map(Arc::from)
-            .collect();
+        let adapters = self.adapters.clone();
         let interval = Duration::from_millis(self.interval_ms);
 
         let handle = thread::spawn(move || {

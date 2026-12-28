@@ -4,7 +4,7 @@ Dieses Dokument enthält die zentralen öffentlichen APIs des Industrie-Protokol
 
 Zurück zum [README](../README.md) (mehrsprachige Versionen siehe [Sprachverzeichnis](../README.md#多语言--languages)).
 
-## 1. Protocol SDK — 6 Traits
+## 1. Protocol SDK — 7 Traits
 
 Jedes Protokoll wird über die Implementierung der folgenden Traits an den Kernel angebunden:
 
@@ -103,13 +103,12 @@ let kernel = Kernel::builder()
     .with_protocol(Box::new(ModbusProtocol::tcp()))
     .build();
 
+let mut stream = AsyncEventStream::subscribe(&kernel, EventTopic::Connection);
+
 let ak = AsyncKernel::new(kernel);
 ak.boot().await?;
 
 // Asynchroner Ereignisstrom
-let mut stream = AsyncEventStream::subscribe(
-    ak.kernel().blocking_lock(), EventTopic::Connection
-);
 while let Some(event) = stream.recv().await {
     println!("{:?}", event);
 }

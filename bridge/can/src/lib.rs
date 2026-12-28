@@ -142,7 +142,8 @@ impl CanTransport {
                 if ret >= 0 {
                     let id = frame.can_id & !libc::CAN_EFF_FLAG;
                     let extended = frame.can_id & libc::CAN_EFF_FLAG != 0;
-                    let data = frame.data[..frame.can_dlc as usize].to_vec();
+                    let dlc = (frame.can_dlc as usize).min(frame.data.len());
+                    let data = frame.data[..dlc].to_vec();
                     return Ok(CanFrame { id, extended, data });
                 }
             }

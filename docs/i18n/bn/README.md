@@ -3,7 +3,7 @@
 রাস্ট ইন্ডাস্ট্রিয়াল কমিউনিকেশন প্রোটোকল স্যুট —— মাইক্রো-কার্নেল + প্রোটোকল SDK আর্কিটেকচার, ৩৮টি ইন্ডাস্ট্রিয়াল প্রোটোকল কভার করে।
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## বহুভাষা / Languages
 
@@ -45,7 +45,7 @@ PHP সংস্করণ [industrial-protocols](https://github.com/erikwang2013
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -62,8 +62,8 @@ PHP সংস্করণ [industrial-protocols](https://github.com/erikwang2013
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -187,7 +187,7 @@ fn main() {
 industrial-protocols-rust/
 ├── Cargo.toml              # workspace root
 ├── kernel/                 # মাইক্রো-কার্নেল (10 মডিউল)
-│   ├── sdk/                # 6 core traits + types
+│   ├── sdk/                # 7 core traits + types
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | মেট্রিক | মান |
 |------|------|
 | মোট crates | 45 (kernel + 5 bridge + 38 protocols + async) |
-| টেস্ট স্যুট | 137 passing |
+| টেস্ট স্যুট | 932 passing |
 | কার্নেল মডিউল | 10 |
-| SDK traits | 6 |
+| SDK traits | 7 |
 | সংযোগ কৌশল | 3 (Simple/Persistent/Pooled) |
 | রিট্রাই কৌশল | 4 (Fixed/Exponential/Linear/None) |
 | এরর টাইপ | 10 ভেরিয়েন্ট + কনটেক্সট চেইন |
-| ন্যূনতম রাস্ট | 1.75+ (2024 edition) |
+| ন্যূনতম রাস্ট | 1.85+ (2024 edition) |
 
 ## প্রযুক্তিগত সিদ্ধান্ত
 

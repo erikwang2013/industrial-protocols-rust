@@ -3,7 +3,7 @@
 Набор промышленных протоколов связи на Rust — архитектура «микроядро + Protocol SDK», покрывающая 38 промышленных протоколов.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## Многоязычность / Languages
 
@@ -45,7 +45,7 @@
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@
 └─────────────────────────────────────────────────┘
 ```
 
-**Основная идея:** ядро определяет только «что такое протокол» (6 trait-ов) и не содержит реализаций конкретных протоколов. Протоколы подключаются как отдельные crate-ы по мере необходимости, интегрируясь в ядро через единый SDK-интерфейс.
+**Основная идея:** ядро определяет только «что такое протокол» (7 trait-ов) и не содержит реализаций конкретных протоколов. Протоколы подключаются как отдельные crate-ы по мере необходимости, интегрируясь в ядро через единый SDK-интерфейс.
 
 ## Быстрый старт
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## Основные концепции / API 参考
 
-Архитектура ядра и все публичные API (6 Trait-ов Protocol SDK, компоненты Kernel, транспортная абстракция Bridge, цепочка ошибок Error, асинхронный слой Async) описаны в [документации по API](API.md).
+Архитектура ядра и все публичные API (7 Trait-ов Protocol SDK, компоненты Kernel, транспортная абстракция Bridge, цепочка ошибок Error, асинхронный слой Async) описаны в [документации по API](API.md).
 
 ## Структура проекта
 
@@ -187,7 +187,7 @@ fn main() {
 industrial-protocols-rust/
 ├── Cargo.toml              # workspace root
 ├── kernel/                 # микроядро (10 модулей)
-│   ├── sdk/                # 6 core traits + types
+│   ├── sdk/                # 7 core traits + types
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | Показатель | Значение |
 |------|------|
 | Всего crate-ов | 45 (kernel + 5 bridge + 38 protocols + async) |
-| Тестовый набор | 137 passed |
+| Тестовый набор | 932 passed |
 | Модулей ядра | 10 |
-| SDK traits | 6 |
+| SDK traits | 7 |
 | Стратегий подключения | 3 (Simple/Persistent/Pooled) |
 | Стратегий повтора | 4 (Fixed/Exponential/Linear/None) |
 | Типов ошибок | 10 вариантов + цепочка контекста |
-| Минимальная версия Rust | 1.75+ (edition 2024) |
+| Минимальная версия Rust | 1.85+ (edition 2024) |
 
 ## Технические решения
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## Принципы проектирования
 
 1. **YAGNI** — ядро предоставляет только инфраструктуру, общую для всех протоколов
-2. **Изоляция интерфейсов** — 6 независимых trait-ов, реализуются по мере необходимости
+2. **Изоляция интерфейсов** — 7 независимых trait-ов, реализуются по мере необходимости
 3. **Типобезопасность** — ассоциированные типы различают адреса/значения разных протоколов на этапе компиляции
 4. **Опциональность с нулевой стоимостью** — async-слой независим, не навязывает обязательную среду выполнения
 5. **Прозрачность ошибок** — цепочка контекста сохраняет полный путь отказа

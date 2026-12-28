@@ -3,7 +3,7 @@
 Rust 産業用通信プロトコル集 —— マイクロカーネル + プロトコル SDK アーキテクチャで、38 種類の産業用プロトコルをカバーします。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## 多言語 / Languages
 
@@ -45,7 +45,7 @@ PHP 版 [industrial-protocols](https://github.com/erikwang2013/industrial-protoc
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@ PHP 版 [industrial-protocols](https://github.com/erikwang2013/industrial-protoc
 └─────────────────────────────────────────────────┘
 ```
 
-**核心理念：** カーネルは「プロトコルとは何か」（6 つの trait）のみを定義し、具体的なプロトコル実装は含みません。プロトコルは独立した crate として必要に応じて依存し、統一された SDK trait を実装することでカーネルに組み込まれます。
+**核心理念：** カーネルは「プロトコルとは何か」（7 つの trait）のみを定義し、具体的なプロトコル実装は含みません。プロトコルは独立した crate として必要に応じて依存し、統一された SDK trait を実装することでカーネルに組み込まれます。
 
 ## クイックスタート
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## 核心理念 / API リファレンス
 
-カーネルアーキテクチャと全公開 API（Protocol SDK の 6 つの Trait、Kernel コンポーネント、Bridge トランスポート抽象、Error エラーチェーン、Async 非同期レイヤー）については [API リファレンスドキュメント](API.md) を参照してください。
+カーネルアーキテクチャと全公開 API（Protocol SDK の 7 つの Trait、Kernel コンポーネント、Bridge トランスポート抽象、Error エラーチェーン、Async 非同期レイヤー）については [API リファレンスドキュメント](API.md) を参照してください。
 
 ## プロジェクト構成
 
@@ -187,7 +187,7 @@ fn main() {
 industrial-protocols-rust/
 ├── Cargo.toml              # workspace root
 ├── kernel/                 # マイクロカーネル (10 modules)
-│   ├── sdk/                # 6 core traits + types
+│   ├── sdk/                # 7 core traits + types
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | 指標 | 数値 |
 |------|------|
 | 総 crates | 45 (kernel + 5 bridge + 38 protocols + async) |
-| テストスイート | 137 passing |
+| テストスイート | 932 passing |
 | カーネルモジュール | 10 |
-| SDK traits | 6 |
+| SDK traits | 7 |
 | 接続戦略 | 3 (Simple/Persistent/Pooled) |
 | リトライ戦略 | 4 (Fixed/Exponential/Linear/None) |
 | エラー型 | 10 バリアント + コンテキストチェーン |
-| 最低 Rust | 1.75+ (2024 edition) |
+| 最低 Rust | 1.85+ (2024 edition) |
 
 ## 技術的な決定
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## 設計原則
 
 1. **YAGNI** — カーネルはプロトコル共通のインフラのみを提供
-2. **インターフェース分離** — 6 つの独立した trait、必要に応じて実装
+2. **インターフェース分離** — 7 つの独立した trait、必要に応じて実装
 3. **型安全性** — 関連型でプロトコルごとのアドレス/値をコンパイル時に区別
 4. **ゼロコストのオプション性** — async レイヤーは独立しており、強制ランタイムなし
 5. **エラーの透明性** — コンテキストチェーンで完全な障害経路を保持

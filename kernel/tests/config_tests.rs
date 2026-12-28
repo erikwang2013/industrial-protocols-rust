@@ -139,3 +139,14 @@ fn test_override_on_unknown_device_keeps_device_missing() {
     repo.set_override("ghost", "timeout_ms", toml::Value::Integer(1));
     assert!(repo.get_device("ghost").is_none());
 }
+
+#[test]
+fn test_override_rejects_negative_and_out_of_range_values() {
+    let mut repo =
+        ConfigRepository::parse("[devices.plc]\nprotocol = \"modbus\"\nunit_id = 7\n").unwrap();
+    repo.set_override("plc", "timeout_ms", toml::Value::Integer(-5));
+    repo.set_override("plc", "unit_id", toml::Value::Integer(70000));
+    let dev = repo.get_device("plc").unwrap();
+    assert_eq!(dev.timeout_ms, 5000);
+    assert_eq!(dev.unit_id, 7);
+}

@@ -15,5 +15,5 @@ documentation = "https://docs.rs/industrial-protocols-bridge-ffi"
 readme = "README.md"
 
 [dependencies]
-industrial-protocols-kernel = { version = "2.0.0", path = "../../kernel" }
+industrial-protocols-kernel = { version = "2.0.1", path = "../../kernel" }
 libloading = "0.8"

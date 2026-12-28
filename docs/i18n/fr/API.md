@@ -4,7 +4,7 @@ Ce document décrit les API publiques principales de la suite de protocoles indu
 
 Retour au [README](../README.md) (versions multilingues dans le [répertoire des langues](../README.md#multilingue--languages)).
 
-## 1. SDK Protocol — 6 traits
+## 1. SDK Protocol — 7 traits
 
 Chaque protocole s'intègre au noyau en implémentant les traits suivants :
 
@@ -103,13 +103,12 @@ let kernel = Kernel::builder()
     .with_protocol(Box::new(ModbusProtocol::tcp()))
     .build();
 
+let mut stream = AsyncEventStream::subscribe(&kernel, EventTopic::Connection);
+
 let ak = AsyncKernel::new(kernel);
 ak.boot().await?;
 
 // Flux d'événements asynchrones
-let mut stream = AsyncEventStream::subscribe(
-    ak.kernel().blocking_lock(), EventTopic::Connection
-);
 while let Some(event) = stream.recv().await {
     println!("{:?}", event);
 }

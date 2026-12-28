@@ -3,7 +3,7 @@
 Conjunto de protocolos de comunicação industrial em Rust — arquitetura de microkernel + SDK de protocolos, cobrindo 38 protocolos industriais.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## 多语言 / Languages
 
@@ -45,7 +45,7 @@ Referência ao conjunto de funcionalidades da versão PHP [industrial-protocols]
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@ Referência ao conjunto de funcionalidades da versão PHP [industrial-protocols]
 └─────────────────────────────────────────────────┘
 ```
 
-**Ideia central:** o kernel apenas define «o que é um protocolo» (6 traits), sem incluir implementações concretas de protocolos. Os protocolos são crates independentes, dependidos conforme a necessidade, e integram-se ao kernel implementando os traits unificados do SDK.
+**Ideia central:** o kernel apenas define «o que é um protocolo» (7 traits), sem incluir implementações concretas de protocolos. Os protocolos são crates independentes, dependidos conforme a necessidade, e integram-se ao kernel implementando os traits unificados do SDK.
 
 ## Início rápido
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## Conceitos Centrais / Referência de API
 
-A arquitetura do kernel e todas as APIs públicas (os 6 traits do Protocol SDK, componentes do Kernel, abstração de transporte Bridge, cadeia de erros Error, camada assíncrona Async) estão no [documento de Referência de API](API.md).
+A arquitetura do kernel e todas as APIs públicas (os 7 traits do Protocol SDK, componentes do Kernel, abstração de transporte Bridge, cadeia de erros Error, camada assíncrona Async) estão no [documento de Referência de API](API.md).
 
 ## Estrutura do projeto
 
@@ -187,7 +187,7 @@ A arquitetura do kernel e todas as APIs públicas (os 6 traits do Protocol SDK, 
 industrial-protocols-rust/
 ├── Cargo.toml              # workspace root
 ├── kernel/                 # microkernel (10 modules)
-│   ├── sdk/                # 6 core traits + types
+│   ├── sdk/                # 7 core traits + types
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | Métrica | Valor |
 |------|------|
 | Total de crates | 45 (kernel + 5 bridge + 38 protocols + async) |
-| Suíte de testes | 137 passing |
+| Suíte de testes | 932 passing |
 | Módulos do kernel | 10 |
-| Traits do SDK | 6 |
+| Traits do SDK | 7 |
 | Estratégias de conexão | 3 (Simple/Persistent/Pooled) |
 | Estratégias de retry | 4 (Fixed/Exponential/Linear/None) |
 | Tipos de erro | 10 variantes + cadeia de contexto |
-| Rust mínimo | 1.75+ (edition 2024) |
+| Rust mínimo | 1.85+ (edition 2024) |
 
 ## Decisões técnicas
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## Princípios de design
 
 1. **YAGNI** — o kernel fornece apenas a infraestrutura comum a todos os protocolos
-2. **Segregação de interfaces** — 6 traits independentes, implementados conforme a necessidade
+2. **Segregação de interfaces** — 7 traits independentes, implementados conforme a necessidade
 3. **Segurança de tipos** — tipos associados distinguem endereços/valores de protocolos diferentes em tempo de compilação
 4. **Opcional com custo zero** — a camada async é independente, sem impor runtime obrigatório
 5. **Erros transparentes** — a cadeia de contexto preserva o caminho completo da falha

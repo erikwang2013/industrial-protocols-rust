@@ -3,7 +3,7 @@
 Kumpulan protokol komunikasi industri Rust — arsitektur mikrokernel + SDK protokol, mencakup 38 protokol industri.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 
 ## Bahasa / Languages
 
@@ -45,7 +45,7 @@ Mengacu pada kumpulan fitur versi PHP [industrial-protocols](https://github.com/
 │  │Retry        │ │Error(Context) │ │          │ │
 │  └─────────────┘ └──────────────┘ └──────────┘ │
 ├─────────────────────────────────────────────────┤
-│         Protocol SDK — 6 Core Traits            │
+│         Protocol SDK — 7 Core Traits            │
 │  Protocol · Read · Write · Subscribe            │
 │  Discover · Health · Diagnostics                │
 ├─────────────────────────────────────────────────┤
@@ -55,15 +55,15 @@ Mengacu pada kumpulan fitur versi PHP [industrial-protocols](https://github.com/
 └─────────────────────────────────────────────────┘
 ```
 
-**Konsep inti:** Kernel hanya mendefinisikan «apa itu protokol» (6 trait), tanpa menyertakan implementasi protokol konkret. Protokol dimuat sebagai crate terpisah sesuai kebutuhan, terhubung ke kernel dengan mengimplementasikan trait SDK yang seragam.
+**Konsep inti:** Kernel hanya mendefinisikan «apa itu protokol» (7 trait), tanpa menyertakan implementasi protokol konkret. Protokol dimuat sebagai crate terpisah sesuai kebutuhan, terhubung ke kernel dengan mengimplementasikan trait SDK yang seragam.
 
 ## Memulai Cepat
 
 ```toml
 # Cargo.toml
 [dependencies]
-industrial-protocols-kernel = "0.1"
-industrial-protocols-modbus = "0.1"
+industrial-protocols-kernel = "2.0"
+industrial-protocols-modbus = "2.0"
 ```
 
 ```rust
@@ -179,7 +179,7 @@ fn main() {
 
 ## Konsep Inti / Referensi API
 
-Arsitektur kernel dan seluruh API publik (6 Trait Protocol SDK, komponen Kernel, abstraksi transport Bridge, rantai kesalahan Error, lapisan Async) lihat [dokumen Referensi API](API.md).
+Arsitektur kernel dan seluruh API publik (7 Trait Protocol SDK, komponen Kernel, abstraksi transport Bridge, rantai kesalahan Error, lapisan Async) lihat [dokumen Referensi API](API.md).
 
 ## Struktur Proyek
 
@@ -187,7 +187,7 @@ Arsitektur kernel dan seluruh API publik (6 Trait Protocol SDK, komponen Kernel,
 industrial-protocols-rust/
 ├── Cargo.toml              # workspace root
 ├── kernel/                 # mikrokernel (10 modules)
-│   ├── sdk/                # 6 core traits + types
+│   ├── sdk/                # 7 core traits + types
 │   ├── registry.rs         # ProtocolRegistry
 │   ├── connection.rs       # ConnectionManager
 │   ├── config.rs           # ConfigRepository
@@ -216,13 +216,13 @@ industrial-protocols-rust/
 | Metrik | Nilai |
 |------|------|
 | Total crates | 45 (kernel + 5 bridge + 38 protocols + async) |
-| Rangkaian pengujian | 137 passing |
+| Rangkaian pengujian | 932 passing |
 | Modul kernel | 10 |
-| SDK traits | 6 |
+| SDK traits | 7 |
 | Strategi koneksi | 3 (Simple/Persistent/Pooled) |
 | Strategi retry | 4 (Fixed/Exponential/Linear/None) |
 | Tipe kesalahan | 10 varian + rantai konteks |
-| Rust minimal | 1.75+ (edition 2024) |
+| Rust minimal | 1.85+ (edition 2024) |
 
 ## Keputusan Teknis
 
@@ -240,7 +240,7 @@ industrial-protocols-rust/
 ## Prinsip Desain
 
 1. **YAGNI** — kernel hanya menyediakan infrastruktur yang dibutuhkan bersama oleh protokol
-2. **Segregasi antarmuka** — 6 trait independen, diimplementasikan sesuai kebutuhan
+2. **Segregasi antarmuka** — 7 trait independen, diimplementasikan sesuai kebutuhan
 3. **Keamanan tipe** — associated type membedakan alamat/nilai antar protokol saat kompilasi
 4. **Opsional biaya nol** — lapisan async independen, tanpa runtime paksa
 5. **Transparansi kesalahan** — rantai konteks mempertahankan jalur kegagalan lengkap

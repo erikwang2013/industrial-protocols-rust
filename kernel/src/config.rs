@@ -176,7 +176,7 @@ impl ConfigRepository {
         let timeout_ms = overrides
             .and_then(|o| o.get("timeout_ms"))
             .and_then(|v| v.as_integer())
-            .map(|v| v as u64)
+            .and_then(|v| u64::try_from(v).ok())
             .unwrap_or(raw.timeout_ms.unwrap_or(self.raw.defaults.timeout_ms));
         let retry = raw.retry.clone().unwrap_or(RetryConfigRaw {
             max: self.raw.defaults.retry_max,
@@ -196,7 +196,7 @@ impl ConfigRepository {
             unit_id: overrides
                 .and_then(|o| o.get("unit_id"))
                 .and_then(|v| v.as_integer())
-                .map(|v| v as u16)
+                .and_then(|v| u16::try_from(v).ok())
                 .unwrap_or(raw.unit_id.unwrap_or(1)),
             retry: RetryConfigResolved {
                 max: retry.max,

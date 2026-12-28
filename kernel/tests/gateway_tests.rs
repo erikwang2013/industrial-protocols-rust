@@ -165,3 +165,23 @@ fn test_rule_and_endpoint_fields() {
     assert_eq!(rule.target.device, "dst");
     assert_eq!(rule.target.address, "2");
 }
+
+#[test]
+fn test_restart_keeps_adapters() {
+    let mut engine = GatewayEngine::new(10);
+    engine.add_rule(rule("r1"));
+    let calls = Arc::new(AtomicU32::new(0));
+    engine.add_adapter(Box::new(CountingAdapter {
+        calls: calls.clone(),
+    }));
+    engine.start();
+    std::thread::sleep(Duration::from_millis(50));
+    engine.stop();
+    let after_first = calls.load(Ordering::SeqCst);
+    assert!(after_first > 0);
+
+    engine.start();
+    std::thread::sleep(Duration::from_millis(50));
+    engine.stop();
+    assert!(calls.load(Ordering::SeqCst) > after_first);
+}
